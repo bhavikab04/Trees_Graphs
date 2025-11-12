@@ -17,8 +17,8 @@ int queue[MAX]; // needed for bfs algo
 int front = 0, back =0;
 //Note: the rivalry is mutual, so if there's an edge marking rivalry from u to v, then it also exists from v to u
 void add_edge(int u, int v){
-    Node* new_node_u = (Node*)malloc(sizeof(Node*));
-    Node* new_node_v = (Node*)malloc(sizeof(Node*));
+    Node* new_node_u = (Node*)malloc(sizeof(Node));
+    Node* new_node_v = (Node*)malloc(sizeof(Node));
     new_node_u ->animal = u;
     new_node_v ->animal = v;
     new_node_v ->next = adj[u];
@@ -43,7 +43,7 @@ void reset_q(){
 bool bfs_check(int start){// checking conflict for a given animal
     colour[start] = 0; // assigning it  colour A
     push(start);
-    if(!is_queue_empty){
+    while(!is_queue_empty()){
         int current = pop();
         Node* temp = adj[current];
         while(temp!=NULL){

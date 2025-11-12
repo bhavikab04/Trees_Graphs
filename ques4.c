@@ -20,6 +20,7 @@ int find_min_cost_node(int N){ // Here's the thing, all nodes can be connected t
             min_index = i;
         }
     }
+    return min_index;
 
 }
 int main(){
@@ -30,18 +31,24 @@ for(int i = 0; i<N; i++){
     in_mst[i] = false;
     min_cost[i] = INT_MAX;
     for(int j = 0; j<N; j++){
-        scanf("%d ", &matrix[i][j]);
+        scanf("%d", &matrix[i][j]);
     }
 }
 min_cost[0] = 0; //we are starting with node 0 and min cost to connect node 0 to itself is 0
 
     for(int i =0; i<N;i++){
-        int u = find_min_cost_node(i);
+        int u = find_min_cost_node(N);
+
+        if(u == -1){ //no node could be found
+            break;
+        }
+
         in_mst[u] = true;
         total_cost += min_cost[u];
+
         //Update neighbours of the node added; i.e, it'll update the weights of the edges to neighbours nodes
         for(int v = 0; v<N;v++){
-            if(!in_mst[v]&& matrix[i][v]<min_cost[v]){
+            if(!in_mst[v]&& matrix[u][v]<min_cost[v]){
                 min_cost[v] = matrix[u][v];
             }
         }
